@@ -6,7 +6,7 @@ class Loader extends \ManiaLive\Utilities\Singleton
 {
 	private $aliases = array(
 		'config' => 'ManiaLive\\Config\\Config',
-		'database' => 'ManiaLive\\Database\\Config',
+		'database' => 'ManiaLivePlugins\\eXpansion\\Core\\Database\\Config',
 		'manialive' => 'ManiaLive\\Application\\Config',
 		'server' => 'ManiaLive\\DedicatedApi\\Config'
 	);

@@ -20,7 +20,6 @@ use ManiaLive\Features\Tick\Listener as TickListener;
 use ManiaLive\Features\Tick\Event as TickEvent;
 use ManiaLive\PluginHandler\Listener as PluginListener;
 use ManiaLive\PluginHandler\Event as PluginEvent;
-use ManiaLive\Database\Connection as DbConnection;
 use Maniaplanet\DedicatedServer\Connection;
 use ManiaLive\Features\ChatCommand\Interpreter;
 use ManiaLive\Features\ChatCommand\Command;
@@ -52,8 +51,6 @@ abstract class Plugin extends ServerAdapter implements TickListener, AppListener
 	private $chatCommands;
 	/** @var Connection */
 	protected $connection;
-	/** @var DbConnection */
-	protected $db;
 
 	final function __construct()
 	{
@@ -202,20 +199,6 @@ abstract class Plugin extends ServerAdapter implements TickListener, AppListener
 	}
 
 	// Helpers
-	final protected function enableDatabase()
-	{
-		/** @var \ManiaLive\Database\Config $config */
-		$config = \ManiaLive\Database\Config::getInstance();
-		$this->db = DbConnection::getConnection(
-				$config->host,
-				$config->username,
-				$config->password,
-				$config->database,
-				$config->type,
-				$config->port
-		);
-	}
-
 	/**
 	 * Start invoking methods for application intern events which are
 	 * onInit, onRun, onPreLoop, onPostLoop, onTerminate

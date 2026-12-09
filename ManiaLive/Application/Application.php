@@ -12,10 +12,11 @@
 namespace ManiaLive\Application;
 
 use Maniaplanet\DedicatedServer\Connection;
+use Maniaplanet\DedicatedServer\Xmlrpc\TransportException;
 use ManiaLive\Config\Loader;
 use ManiaLive\Event\Dispatcher;
 
-const VERSION = '5.1';
+const VERSION = '6.0';
 
 class Application extends \ManiaLive\Utilities\Singleton
 {
@@ -101,6 +102,9 @@ class Application extends \ManiaLive\Utilities\Singleton
 		try {
 			$this->init();
 			Dispatcher::dispatch(new Event(Event::ON_RUN));
+		} catch(TransportException $e) {
+			\ManiaLive\Utilities\Console::println('Cannot connect to dedicated server: ' . $e->getMessage());
+			exit(1);
 		} catch(\Exception $e) {
 			ErrorHandling::processRuntimeException($e);
 			\ManiaLive\Utilities\Console::println('ManiaLive initialization failed, exiting.');
@@ -175,7 +179,7 @@ class Application extends \ManiaLive\Utilities\Singleton
 	{
 		$required = array('spl' => 'Standard PHP Library', 'json' => 'JSON', 'mbstring' => 'mbString', 'curl' => 'cURL with SSL', 'xml' => 'xml', 'simplexml' => 'simplexml', 'pcre' => 'pcre');
 		$optional = array('gd' => 'gd', 'phar' => 'phar', 'openssl' => 'openssl', 'zlib' => 'zlib', 'sockets' => 'sockets', 'xmlrpc' => 'xmlrpc');
-		$atLastOne = array('sqlite3' => 'SQLite3', 'mysqli' => 'MySQLI');
+		$atLastOne = array('sqlite3' => 'SQLite3', 'mysqli' => 'MySQLI', 'pgsql' => 'PostgreSQL');
 
 		if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
 			$required['com_dotnet'] = 'com_dotnet';

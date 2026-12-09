@@ -17,23 +17,11 @@
             "homepage": "https://skorlok.com"
         }
     ],
-    "support": {
-        "forum": "http://forum.maniaplanet.com/viewforum.php?f=463"
-    },
     "require": {
-        "php": ">=5.4",
-        "ext-curl": "*",
-        "ext-json": "*",
-        "ext-mbstring": "*",
-        "ext-simplexml": "*",
-        "ext-xml": "*",
-        "skorlok/dedicated-server-api": "^1.0"
+        "php": ">=5.4"
     },
     "suggest": {
-        "ext-mysqli": "One of ext-mysqli or ext-sqlite3 is required",
-        "ext-sqlite3": "One of ext-mysqli or ext-sqlite3 is required",
-        "ext-pcntl": "Clean shutdown on SIGTERM and SIGINT (Linux)",
-        "ext-com_dotnet": "Required on Windows"
+        "ext-pcntl": "Clean shutdown on SIGTERM and SIGINT (Linux)"
     },
     "conflict": {
         "maniaplanet/manialive-lib": "*"
