@@ -52,21 +52,16 @@ abstract class ErrorHandling
 			return;
 		}
 
+		$exception =  new \ErrorException($errstr, $errno, 0, $errfile, $errline);
+		// always log the error
+		self::displayAndLogError($exception);
+
 		// We don't want to crash ML because of a silly notice or strict error.
 		static $ignores = array(2, 8, 32, 512, 1024, 2048);
 
-		if (error_reporting() & $errno) {
-			$exception =  new \ErrorException($errstr, $errno, 0, $errfile, $errline);
-			if (in_array($errno, $ignores)) {
-				// Just log.
-				self::displayAndLogError($exception);
-			} else {
-				// Propagate the error.
-				throw $exception;
-			}
-		} else {
-			$exception =  new \ErrorException($errstr, $errno, 0, $errfile, $errline);
-			self::displayAndLogError($exception);
+		if (error_reporting() & $errno && !in_array($errno, $ignores)) {
+			// Propagate the error.
+			throw $exception;
 		}
 	}
 
