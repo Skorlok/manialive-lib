@@ -25,6 +25,8 @@ class Application extends \ManiaLive\Utilities\Singleton
 	static $startTime;
 	/** @var bool */
 	protected static $running = true;
+	/** @var callable|null */
+	protected static $waiter = null;
 	/** @var Connection */
 	protected $connection;
 
@@ -135,7 +137,7 @@ class Application extends \ManiaLive\Utilities\Singleton
 				$delay = $nextCycleStart - microtime(true);
 
 				if ($delay > 0) {
-					usleep((int)($delay * 1000000));
+					$this->waitForNextCycle($nextCycleStart);
 				}
 			}
 		} catch(\Exception $e) {
@@ -156,6 +158,29 @@ class Application extends \ManiaLive\Utilities\Singleton
 	public static function isRunning()
 	{
 		return self::$running;
+	}
+
+	/** @param callable|null $waiter */
+	public static function setWaiter($waiter)
+	{
+		self::$waiter = $waiter;
+	}
+
+	/** @param float $nextCycleStart */
+	protected function waitForNextCycle($nextCycleStart)
+	{
+		if (self::$waiter !== null) {
+			try {
+				call_user_func(self::$waiter, $nextCycleStart - microtime(true));
+			} catch(\Exception $e) {
+				ErrorHandling::processModuleException($e);
+			}
+		}
+
+		$delay = $nextCycleStart - microtime(true);
+		if ($delay > 0) {
+			usleep((int)($delay * 1000000));
+		}
 	}
 
 	private static function registerAutoload()
