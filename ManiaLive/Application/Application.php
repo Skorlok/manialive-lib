@@ -16,7 +16,7 @@ use Maniaplanet\DedicatedServer\Xmlrpc\TransportException;
 use ManiaLive\Config\Loader;
 use ManiaLive\Event\Dispatcher;
 
-const VERSION = '6.0';
+const VERSION = '7.0';
 
 class Application extends \ManiaLive\Utilities\Singleton
 {
